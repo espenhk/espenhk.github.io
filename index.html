@@ -30,21 +30,43 @@
     font-weight: var(--display-section-font-weight);
     letter-spacing: var(--display-section-letter-spacing);
     text-transform: uppercase;
+    margin: 0 0 var(--space-sm);
+  }
+  .eyebrow {
+    color: var(--meta-ink);
+    font-family: var(--mono-meta-font-family);
+    font-size: var(--mono-meta-font-size);
+    line-height: var(--mono-meta-line-height);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     margin: 0 0 var(--space-xs);
   }
-  a.portfolio {
-    display: block;
-    margin: 0 0 var(--space-2xl);
-    padding: var(--space-md) var(--space-lg);
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-md);
-    background: var(--accent-tint);
-    color: var(--text-primary);
+  p.lead {
+    font-size: var(--lead-font-size);
+    line-height: var(--lead-line-height);
+    margin: 0 0 var(--space-lg);
+  }
+  a.cta {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-sm);
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+    font-family: var(--button-font-family);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    line-height: 1.4;
     text-decoration: none;
   }
-  a.portfolio strong { color: var(--accent-ink); text-decoration: underline; }
-  a.portfolio:hover, a.portfolio:focus-visible { background: var(--surface); }
-  p.sub { color: var(--text-secondary); margin: 0 0 var(--space-2xl); }
+  a.cta:hover, a.cta:focus-visible { box-shadow: var(--shadow-cta); }
+  header { margin: 0 0 var(--space-2xl); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--card-edge); }
+  h2 {
+    font-family: var(--label-strong-font-family);
+    font-size: var(--lead-font-size);
+    font-weight: var(--label-strong-font-weight);
+    margin: 0 0 var(--space-xs);
+  }
+  p.sub { color: var(--text-secondary); margin: 0 0 var(--space-lg); }
   ul { list-style: none; padding: 0; margin: 0; }
   li + li { margin-top: var(--space-md); }
   a.card {
@@ -102,11 +124,14 @@
 </style>
 </head>
 <body>
-<a class="portfolio" href="https://espen.hk">
-  This is my live demo page. My main portfolio is at <strong>espen.hk&nbsp;→</strong>
-</a>
-<h1>espenhk</h1>
-<p class="sub">Live demos of my projects. Tap one to open it.</p>
+<header>
+  <p class="eyebrow">Live demos</p>
+  <h1>espenhk</h1>
+  <p class="lead">Hi, I'm Espen. This is where my projects run live. For who I am and what I do, head to my main portfolio.</p>
+  <a class="cta" href="https://espen.hk">My portfolio: espen.hk →</a>
+</header>
+<h2>Projects</h2>
+<p class="sub">Tap one to open it.</p>
 <p class="status" id="status">Loading…</p>
 <ul id="sites"></ul>
 <footer>
