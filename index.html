@@ -141,12 +141,17 @@
   const USER = "espenhk";
   const SELF = `${USER}.github.io`;
   const CACHE_KEY = "ghio:repos";
-  // Short enough that a newly enabled site shows up on the next visit.
-  const FRESH_MS = 2 * 60 * 1000;
+  // Within this window the cached list is used without calling the API at all.
+  const FRESH_MS = 15 * 60 * 1000;
 
   const statusEl = document.getElementById("status");
   const listEl = document.getElementById("sites");
+  const noteEl = document.createElement("p");
+  noteEl.className = "status";
+  noteEl.hidden = true;
+  listEl.after(noteEl);
 
+  // Entries written before ETags existed have no etag/single and still load.
   function readCache() {
     try {
       const hit = JSON.parse(localStorage.getItem(CACHE_KEY));
@@ -155,20 +160,35 @@
     return null;
   }
 
-  function writeCache(repos) {
-    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), repos })); } catch (e) {}
+  function writeCache(repos, etag, single) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), repos, etag, single })); } catch (e) {}
   }
 
-  async function fetchRepos() {
+  // Returns { repos, etag, single }, or { notModified: true } when the cached ETag still matches.
+  // A 304 does not count against the rate limit. Only page 1 is revalidated, so it is
+  // only sent for lists that fit on one page.
+  async function fetchRepos(cached) {
     const all = [];
+    let etag = null;
     for (let page = 1; ; page++) {
-      const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}`,
-                              { headers: { Accept: "application/vnd.github+json" } });
-      if (!res.ok) throw new Error(res.status === 403 ? "GitHub rate limit hit, try again in a while" : `GitHub API ${res.status}`);
+      const headers = { Accept: "application/vnd.github+json" };
+      if (page === 1 && cached && cached.etag && cached.single) headers["If-None-Match"] = cached.etag;
+      const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&page=${page}`, { headers });
+      if (res.status === 304) return { notModified: true };
+      if (!res.ok) throw new Error(res.status === 403 || res.status === 429 ? "GitHub rate limit hit, try again in a while" : `GitHub API ${res.status}`);
+      if (page === 1) etag = res.headers.get("ETag");
       const batch = await res.json();
       all.push(...batch);
-      if (batch.length < 100) return all;
+      if (batch.length < 100) return { repos: all, etag, single: page === 1 };
     }
+  }
+
+  function showNote(at, failed) {
+    const when = new Date(at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+    noteEl.textContent = failed
+      ? `Couldn't refresh from GitHub; showing the list from ${when}.`
+      : `List last updated ${when}.`;
+    noteEl.hidden = false;
   }
 
   // Keep only what the page needs, so the cache stays small.
@@ -212,22 +232,33 @@
     statusEl.textContent = sites.length ? "" : "No Pages sites yet.";
   }
 
-  // Show the cached list at once, then refresh it, so a new site never waits on a stale cache.
+  // Show the cached list at once, then revalidate it, so a new site never waits on a stale cache.
   async function load() {
     const cached = readCache();
     if (cached) {
       render(cached.repos);
+      if (cached.at) showNote(cached.at, false);
       if (Date.now() - cached.at < FRESH_MS) return;
     } else {
       statusEl.hidden = false;
       statusEl.textContent = "Loading…";
     }
     try {
-      const sites = toSites(await fetchRepos());
-      writeCache(sites);
+      const res = await fetchRepos(cached);
+      if (res.notModified) {
+        writeCache(cached.repos, cached.etag, cached.single);
+        showNote(Date.now(), false);
+        return;
+      }
+      const sites = toSites(res.repos);
+      writeCache(sites, res.etag, res.single);
       render(sites);
+      showNote(Date.now(), false);
     } catch (e) {
-      if (cached) return;
+      if (cached) {
+        if (cached.at) showNote(cached.at, true);
+        return;
+      }
       statusEl.textContent = `Couldn't load the list: ${e.message}.`;
       const retry = document.createElement("button");
       retry.textContent = "Retry";
