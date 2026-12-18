@@ -1,0 +1,20 @@
+name: Design tokens
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      # Fail when tokens.json / tokens.css are hand-edited or stale.
+      - run: python3 -m unittest discover -s design
+      - run: python3 -m unittest discover -s ki-strategi/design
