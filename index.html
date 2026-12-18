@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>espenhk</title>
-<meta name="description" content="Every GitHub Pages site published by espenhk">
+<meta name="description" content="Live demos of projects by Espen. The main portfolio is at espen.hk">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
@@ -30,9 +30,43 @@
     font-weight: var(--display-section-font-weight);
     letter-spacing: var(--display-section-letter-spacing);
     text-transform: uppercase;
+    margin: 0 0 var(--space-sm);
+  }
+  .eyebrow {
+    color: var(--meta-ink);
+    font-family: var(--mono-meta-font-family);
+    font-size: var(--mono-meta-font-size);
+    line-height: var(--mono-meta-line-height);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     margin: 0 0 var(--space-xs);
   }
-  p.sub { color: var(--text-secondary); margin: 0 0 var(--space-2xl); }
+  p.lead {
+    font-size: var(--lead-font-size);
+    line-height: var(--lead-line-height);
+    margin: 0 0 var(--space-lg);
+  }
+  a.cta {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-sm);
+    background: var(--cta-bg);
+    color: var(--cta-ink);
+    font-family: var(--button-font-family);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  a.cta:hover, a.cta:focus-visible { box-shadow: var(--shadow-cta); }
+  header { margin: 0 0 var(--space-2xl); padding-bottom: var(--space-2xl); border-bottom: 1px solid var(--card-edge); }
+  h2 {
+    font-family: var(--label-strong-font-family);
+    font-size: var(--lead-font-size);
+    font-weight: var(--label-strong-font-weight);
+    margin: 0 0 var(--space-xs);
+  }
+  p.sub { color: var(--text-secondary); margin: 0 0 var(--space-lg); }
   ul { list-style: none; padding: 0; margin: 0; }
   li + li { margin-top: var(--space-md); }
   a.card {
@@ -87,18 +121,21 @@
     line-height: var(--small-line-height);
   }
   footer a { color: var(--accent-ink); }
-  code { font-family: var(--font-mono); font-size: 0.95em; }
 </style>
 </head>
 <body>
-<h1>espenhk</h1>
-<p class="sub">Sites published with GitHub Pages. Tap one to open it.</p>
+<header>
+  <p class="eyebrow">Live demos</p>
+  <h1>espenhk</h1>
+  <p class="lead">Hi, I'm Espen. This is where my projects run live. For who I am and what I do, head to my main portfolio.</p>
+  <a class="cta" href="https://espen.hk">My portfolio: espen.hk →</a>
+</header>
+<h2>Projects</h2>
+<p class="sub">Tap one to open it.</p>
 <p class="status" id="status">Loading…</p>
 <ul id="sites"></ul>
 <footer>
-  This list builds itself from every public repo with Pages turned on.
-  Add the topic <code>unlisted</code> to a repo to hide it.
-  <br><a href="https://github.com/espenhk">github.com/espenhk</a>
+  <a href="https://espen.hk">espen.hk</a> · <a href="https://github.com/espenhk">github.com/espenhk</a>
 </footer>
 <script>
   const USER = "espenhk";
