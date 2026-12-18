@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>espenhk</title>
-<meta name="description" content="Every GitHub Pages site published by espenhk">
+<meta name="description" content="Live demos of projects by Espen. The main portfolio is at espen.hk">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
@@ -32,6 +32,18 @@
     text-transform: uppercase;
     margin: 0 0 var(--space-xs);
   }
+  a.portfolio {
+    display: block;
+    margin: 0 0 var(--space-2xl);
+    padding: var(--space-md) var(--space-lg);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+    background: var(--accent-tint);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  a.portfolio strong { color: var(--accent-ink); text-decoration: underline; }
+  a.portfolio:hover, a.portfolio:focus-visible { background: var(--surface); }
   p.sub { color: var(--text-secondary); margin: 0 0 var(--space-2xl); }
   ul { list-style: none; padding: 0; margin: 0; }
   li + li { margin-top: var(--space-md); }
@@ -87,18 +99,18 @@
     line-height: var(--small-line-height);
   }
   footer a { color: var(--accent-ink); }
-  code { font-family: var(--font-mono); font-size: 0.95em; }
 </style>
 </head>
 <body>
+<a class="portfolio" href="https://espen.hk">
+  This is my live demo page. My main portfolio is at <strong>espen.hk&nbsp;→</strong>
+</a>
 <h1>espenhk</h1>
-<p class="sub">Sites published with GitHub Pages. Tap one to open it.</p>
+<p class="sub">Live demos of my projects. Tap one to open it.</p>
 <p class="status" id="status">Loading…</p>
 <ul id="sites"></ul>
 <footer>
-  This list builds itself from every public repo with Pages turned on.
-  Add the topic <code>unlisted</code> to a repo to hide it.
-  <br><a href="https://github.com/espenhk">github.com/espenhk</a>
+  <a href="https://espen.hk">espen.hk</a> · <a href="https://github.com/espenhk">github.com/espenhk</a>
 </footer>
 <script>
   const USER = "espenhk";
