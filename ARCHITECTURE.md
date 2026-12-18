@@ -13,7 +13,7 @@ links here; keep this file current when a repo's role or its publishing changes.
 | `season-scheduler` | Football season fixture scheduler (Eliteserien + Toppserien) | `espenhk.github.io/season-scheduler/`, report built and deployed by Actions | you |
 | `espenhk-skills` (private) | Claude skills; CI builds one ZIP per skill, installed by hand in the Claude app | nothing | you |
 | `brann-away` | Encrypted output of the `brann-away-trip` skill: no code, no CI | `espenhk.github.io/brann-away/` from the repo root | **only** the `brann-away-trip` skill |
-| `oda-ukeshandel` (private) | Encrypted weekly shopping pages from the `oda-ukeshandel` skill: no code, no CI | Pages is not on yet (the skill targets `espenhk.github.io/oda-ukeshandel/`) | **only** the `oda-ukeshandel` skill |
+| `oda-ukeshandel` (private) | Encrypted weekly shopping pages from the `oda-ukeshandel` skill: no code, no CI | Pages is not on yet (the skill targets `espenhk.github.io/oda-ukeshandel/`); never listed on the landing page, which sees only public repos | **only** the `oda-ukeshandel` skill |
 
 The table covers repos that publish, are published to, or take part in a rule
 below. Other repos have no Pages site and no cross-repo links, so they are not
