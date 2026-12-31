@@ -237,7 +237,7 @@ function frame(now){
   for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=7;cx.globalAlpha=.7;cx.fillStyle=r.c;cx.fillRect(r.x-1,r.y,2,12);
     if(r.y<=r.ty){rockets.splice(i,1);const n=30+Math.floor(Math.random()*16),v=2.2+Math.random()*1.8;for(let k=0;k<n;k++){const a=k/n*6.283,sp=v*(.55+Math.random()*.6);sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:r.c})}}}
   for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.972;p.vy=p.vy*.972+.045;p.life-=.011;if(p.life<=0){sparks.splice(i,1);continue}
-    cx.globalAlpha=Math.min(1,p.life*1.1);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.5+p.life*1.9,0,6.3);cx.fill()}
+    cx.globalAlpha=Math.min(1,p.life*1.1);cx.strokeStyle=p.c;cx.lineWidth=1.6;cx.lineCap="round";cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*(3+p.life*3),p.y-p.vy*(3+p.life*3));cx.stroke()}
   cx.globalAlpha=1;
   // prikker
   const tt=now/1000;
