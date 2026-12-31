@@ -8,6 +8,9 @@ from the browser, so a new Pages site shows up without editing this repo.
   `https://espenhk.github.io/<repo>/`.
 - Description: the repo's GitHub description.
 - Hide a repo: add the topic `unlisted` to it.
+- Standalone pages in subfolders of this repo (e.g. `claude-wrapped-2026/`) are
+  not repos, so the API list can't see them. They are listed by hand under
+  **Pages** in `index.html`.
 - The list is cached in the browser for 15 minutes (`FRESH_MS` in `index.html`),
   because unauthenticated GitHub API calls are limited to 60 per hour per
   visitor. After that it is revalidated with the GitHub `ETag`; a 304 reply does
