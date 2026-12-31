@@ -70,11 +70,11 @@ body.cards .nav{display:flex;position:fixed;left:16px;right:16px;bottom:12px;z-i
 .nav button:disabled{opacity:.35}
 
 /* paneler */
-#p-title h1{font-size:clamp(56px,17vw,118px);line-height:.9;letter-spacing:-.03em}
+#p-title{justify-content:flex-start;text-align:center}#p-title h1{font-size:clamp(30px,8.6vw,46px);line-height:1;letter-spacing:-.02em}
 #p-title h1 em{font-style:italic;color:var(--clay)} #p-title h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 #p-title h1 span:nth-child(2){animation-delay:.12s}#p-title h1 span:nth-child(3){animation-delay:.24s}
 @keyframes rise{from{transform:translateY(.35em) rotate(2deg);opacity:0}to{transform:none;opacity:1}}
-#p-title p{margin-top:14px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+#p-title p{margin-top:4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .chart svg{display:block;width:100%;height:auto;max-height:100%;overflow:visible}
 .chart text{font:10px var(--body);fill:var(--muted)} .chart .v{fill:var(--ink);font-weight:600}
 .chart rect.b{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.02);transition:transform .9s cubic-bezier(.2,.8,.2,1)} .panel.on rect.b{transform:none}
@@ -114,45 +114,30 @@ body.cards .nav{display:flex;position:fixed;left:16px;right:16px;bottom:12px;z-i
   </div>
   <div class="prog" id="prog" aria-hidden="true"></div>
   <div class="zone">
-    <div class="panel on" id="p-title"><h1><span>Claude</span> <span><em>Wrapped</em></span> <span>2026</span></h1><p>Espen × Claude · uoffisiell årsoppsummering</p></div>
+    <div class="panel on" id="p-title"><h1><span>Claude</span> <span><em>Wrapped</em></span></h1><p>Espen × Claude · uoffisiell årsoppsummering</p></div>
     <div class="panel chart" id="p-commits"><div id="commits"></div><div class="ckey" id="ckey"></div></div>
-    <div class="panel" id="p-models"><div class="mgrid" id="models"></div></div>
     <div class="panel" id="p-duel"><div class="duel" id="duel"></div></div>
-    <div class="panel" id="p-firsts"><ul class="tl" id="firsts"></ul></div>
-    <div class="panel" id="p-rec"><div class="rec" id="rec"></div></div>
   </div>
 </div>
 
 <main id="steps">
-  <section class="step"><div class="card"><div class="eb">Ett år · to kontoer</div><h2>352 chatter, én prikk for hver</h2><p><span class="pv">Leire</span> er den private kontoen, <span class="jb">blå</span> er jobbkontoen. Året startet med enkle oppslag og sluttet med skills, planlagte oppgaver og agenter som jobber mens du gjør noe annet.</p><span class="hint" id="hint">Sveip videre →</span></div></section>
+  <section class="step"><div class="card"><div class="eb">Ett år · to kontoer</div><h2>352 chatter, én prikk for hver</h2><p><span class="pv">Leire</span> er den private kontoen, <span class="jb">blå</span> er jobbkontoen. På tidslinjen ligger privat over streken og jobb under, på dagen chatten sist ble brukt.</p><span class="hint" id="hint">Sveip videre →</span></div></section>
 
-  <section class="step"><div class="card"><div class="eb">Året på én linje</div><h2>Privat over streken, jobb under</h2><p>Hver prikk ligger på dagen chatten sist ble brukt. Januar og februar er tomme i historikken. Jobbkontoen kom til 2. november og fylte en hel måned på null tid.</p></div></section>
-
-  <section class="step"><div class="card"><div class="eb">Mars til mai · <span class="pv">27 chatter</span></div><h2>Oppslagsverket</h2><p>Spør, søk, dobbeltsjekk. Git-rydding, en regnearkformel, utstyr som ikke virket og en lesesirkel om spill-KI. Koden ble skrevet andre steder.</p></div></section>
-
-  <section class="step"><div class="card"><div class="eb">Juni til september · <span class="pv">95 chatter</span></div><h2>Hverdagsverktøyet</h2><p>En iOS-snarvei med egen systemprompt laget pakkelister på løpende bånd, tolv bare i juni. Smarthus, e-bokleser og reiser fylte resten. I august ble to nattlige kodeagenter tegnet opp.</p></div></section>
+  <section class="step"><div class="card"><div class="eb">Mars til september · <span class="pv">122 chatter</span></div><h2>Fra oppslagsverk til hverdagsverktøy</h2><p>Våren var spør, søk og dobbeltsjekk. Om sommeren laget en iOS-snarvei pakkelister på løpende bånd, og smarthus, e-bokleser og reiser fylte resten. I august ble to nattlige kodeagenter tegnet opp.</p></div></section>
 
   <section class="step"><div class="card"><div class="eb">24. og 25. oktober</div><h2>Vendepunktet</h2><p>Første egne skill på lørdagen. Søndagen: fem skills til, første planlagte oppgave, første underagenter og <b>13 chatter på én dag</b>. Etter dette bygger du verktøy i stedet for å stille spørsmål.</p></div></section>
 
-  <section class="step"><div class="card"><div class="eb">November og desember · <span class="pv">77</span> + <span class="jb">104</span></div><h2>Ny jobb, dobbelt opp</h2><p>Privat ble skills rutine: kamptur-planleggeren gikk i 31 chatter, og widgets på hjemskjermen ble matet av planlagte oppgaver. På jobb begynte det med terminalfeil på ny Mac og endte med faste morgenrutiner. November hadde <span class="jb">84</span> jobbchatter mot <span class="pv">43</span> private.</p></div></section>
+  <section class="step"><div class="card"><div class="eb">November og desember · <span class="pv">77</span> + <span class="jb">104</span></div><h2>Ny jobb, dobbelt opp</h2><p>Privat ble skills rutine: kamptur-planleggeren gikk i 31 chatter, og widgets ble matet av planlagte oppgaver. På jobb begynte det med terminalfeil på ny Mac og endte med faste morgenrutiner. November hadde <span class="jb">84</span> jobbchatter mot <span class="pv">43</span> private.</p></div></section>
 
   <section class="step"><div class="card"><div class="eb">Hva det handlet om</div><h2>Samme hode, to bruksmønstre</h2><p>Privat fyller hverdag og reise over halvparten. På jobb ligger tyngden på fag, kode og oppsett av Claude selv. Reise og fotball finnes nesten bare på venstre side.</p></div></section>
 
-  <section class="step"><div class="card"><div class="eb">Døgnet</div><h2>Privat klokka 23, jobb klokka 13</h2><p>De private chattene hoper seg opp i timen før midnatt, med en egen topp tidlig om morgenen. Jobbchattene samler seg rundt lunsj og tar nesten helt slutt etter klokka 18.</p></div></section>
+  <section class="step"><div class="card"><div class="eb">Døgnet og uka</div><h2>Privat klokka 23, jobb klokka 13</h2><p>De private chattene hoper seg opp i timen før midnatt, og søndag er favorittdagen. Jobbchattene samler seg rundt lunsj, topper på onsdager og tar nesten helt slutt etter klokka 18.</p></div></section>
 
-  <section class="step"><div class="card"><div class="eb">Uka</div><h2>Søndag mot onsdag</h2><p>Privat er søndag den klare favoritten. På jobb topper onsdag, men ti jobbchatter ble likevel sist rørt på en søndag.</p></div></section>
+  <section class="step"><div class="card"><div class="eb">Chat og Code</div><h2>Våren tilhørte Lovable. Vinteren tilhører Claude.</h2><p>I april sto Claude bak 10 % av committene i de offentlige repoene dine. I desember var andelen 78 %, og Lovable sto på null. Åtte modeller satte navnet sitt i koden, sist Fable 5.2.</p></div></section>
 
-  <section class="step"><div class="card"><div class="eb">Chat og Code</div><h2>Våren tilhørte Lovable. Vinteren tilhører Claude.</h2><p>Commit-loggen i de offentlige repoene dine viser skiftet. I april sto Claude bak 10 % av committene. I desember var andelen 78 %, og Lovable sto på null. Code-økter på jobb lar seg ikke telle herfra.</p></div></section>
+  <section class="step"><div class="card"><div class="eb">Side om side</div><h2>Jobben lærte av fritiden</h2><p>Privat gikk det nesten åtte måneder fra første chat i historikken til første planlagte oppgave. På jobb tok det én dag, og det ble <span class="jb">35</span> planlagte oppgaver på to måneder.</p></div></section>
 
-  <section class="step"><div class="card"><div class="eb">Modeller</div><h2>Åtte modeller satte navnet sitt i koden</h2><p>Privat gjorde Sonnet grovarbeidet hele veien, Opus 5.5 hadde november og Fable 5.2 tok over i desember. På jobb går de planlagte oppgavene mest på Opus 5.5.</p></div></section>
-
-  <section class="step"><div class="card"><div class="eb">Side om side</div><h2>Jobben lærte av fritiden</h2><p>Privat gikk det nesten åtte måneder fra første chat i historikken til første planlagte oppgave. På jobb tok det én dag. Der ble det satt opp <span class="jb">35</span> planlagte oppgaver på to måneder.</p></div></section>
-
-  <section class="step"><div class="card"><div class="eb">Første gang</div><h2>To tidslinjer som møtes i november</h2><p>Det som tok et halvt år å oppdage privat, var på plass på jobb i løpet av de første ukene.</p></div></section>
-
-  <section class="step"><div class="card"><div class="eb">Små rekorder</div><h2>Tre fra hver side</h2><p>Mest gjenstridige plan gikk til bortekampen som ble planlagt åtte ganger på fem dager. På jobb gikk seks kurs unna på to dager.</p></div></section>
-
-  <section class="step"><div class="card"><div class="eb">Godt nytt år</div><h2>Fra oppslagsverk til eget system på ti måneder</h2><p><b>352 chatter</b> på to kontoer og <b>518 commits</b> skrevet sammen med Claude. Privat ble det seks egne skills og en kamptur-planlegger som gikk i 31 chatter. På jobb ble det 35 planlagte oppgaver på to måneder. I 2027 starter du der 2026 sluttet.</p></div></section>
+  <section class="step"><div class="card"><div class="eb">Godt nytt år</div><h2>Fra oppslagsverk til eget system på ti måneder</h2><p><b>352 chatter</b> på to kontoer og <b>518 commits</b> skrevet sammen med Claude. Privat ble det seks egne skills, på jobb 35 planlagte oppgaver. I 2027 starter du der 2026 sluttet.</p></div></section>
 </main>
 
 <div class="nav"><button id="prev" type="button" aria-label="Forrige kort">←</button><span id="count"></span><button id="next" type="button" aria-label="Neste kort">→</button></div>
@@ -166,23 +151,19 @@ const svg=(t,a={},h)=>{const e=document.createElementNS("http://www.w3.org/2000/
 
 /* ---------- scener ---------- */
 const all=()=>1,rng=(a,b,acct)=>d=>(d.doy>=a&&d.doy<=b&&(acct==null||d.a===acct))?1:.13;
+const INTRO_MS=2800,AFTER={lay:"time",al:all};let introDone=false;
 const SC=[
- {lay:"scatter",al:()=>.55,panel:"p-title"},
- {lay:"time",al:all},
- {lay:"time",al:rng(60,151,0)},
- {lay:"time",al:rng(152,273,0)},
+ {lay:"final",al:()=>1,panel:"p-title"},
+ {lay:"time",al:rng(60,273,0)},
  {lay:"time",al:rng(297,298,0),big:d=>d.a===0&&d.doy>=297&&d.doy<=298,ann:[{col:59,side:0,text:"25. okt"}]},
  {lay:"time",al:rng(305,366)},
  {lay:"theme",al:all},
  {lay:"hour",al:all,ann:[{col:23,side:0,text:"kl. 23"},{col:13,side:1,text:"kl. 13"}]},
- {lay:"week",al:all,ann:[{col:6,side:0,text:"46"},{col:2,side:1,text:"24"}]},
  {lay:"scatter",al:()=>.09,panel:"p-commits"},
- {lay:"scatter",al:()=>.09,panel:"p-models"},
  {lay:"scatter",al:()=>.09,panel:"p-duel"},
- {lay:"scatter",al:()=>.09,panel:"p-firsts"},
- {lay:"scatter",al:()=>.09,panel:"p-rec"},
  {lay:"final",al:()=>1,fw:1}
 ];
+const scene=()=>cur===0&&introDone?AFTER:SC[cur];
 const dots=D.dots.map((v,i)=>({a:v[0],doy:v[1],h:v[2],wd:v[3],g:v[4],i,x:0,y:0,al:0,r:2,ph:(i*2.399)%6.283,sp:.055+((i*37)%17)/400}));
 const GN=["Reise","Hverdag og hjem","Claude-oppsett","Fotball","Kode og fag","Nysgjerrighet"];
 let W=0,H=0,Z={},L={},cur=0,tChange=performance.now(),fwNext=0,rockets=[],sparks=[];
@@ -229,12 +210,12 @@ function layout(){
     else{const q=M[(i0++)%M.length];L.final.pos[d.i]={x:mcx+q[0]*U,y:mcy-q[1]*U};L.final.rs[d.i]=Math.max(1.6,pit*U*.4)}});
 }
 function go(i){i=Math.max(0,Math.min(SC.length-1,i));if(i===cur&&go.done)return;go.done=1;cur=i;tChange=performance.now();
-  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===SC[i].panel));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===scene().panel));
   [...$("prog").children].forEach((e,j)=>e.classList.toggle("on",j<=i));
   $("count").textContent=(i+1)+" / "+SC.length;$("prev").disabled=i===0;$("next").disabled=i===SC.length-1}
 
 function frame(now){
-  const s=SC[cur],l=L[s.lay],col=[css("--clay"),css("--sky")],muted=css("--muted"),line=css("--line"),la=Math.min(1,(now-tChange)/700);
+  const s=scene(),l=L[s.lay],col=[css("--clay"),css("--sky")],muted=css("--muted"),line=css("--line"),la=Math.min(1,(now-tChange)/700);
   cx.clearRect(0,0,W,H);
   // etiketter
   cx.font="11px "+css("--body").split(",")[0]+",system-ui,sans-serif";cx.textBaseline="middle";
@@ -277,18 +258,8 @@ function frame(now){
     if(tot[i])s.append(svg("text",{class:"v",x:i*b+b/2,y:y-5,"text-anchor":"middle"},tot[i]));s.append(svg("text",{x:i*b+b/2,y:h-5,"text-anchor":"middle"},MN[i]))});
   $("commits").append(s);$("ckey").innerHTML=K.map(k=>`<span><i style="background:var(${k[2]})"></i>${k[1]}</span>`).join("");
 })();
-(function(){ // modeller
-  const ms=[4,5,6,7,8,9,10,11,12];let h='<span class="sep" style="color:var(--clay);margin-top:0">Privat · medforfatter i commits</span><span></span>'+ms.map(m=>`<span class="h">${MN[m-1]}</span>`).join(""),i=0;
-  const row=(n,v,c,max)=>`<span class="mn">${n}</span>`+ms.map(m=>v[m]?`<span class="cell" data-n style="--c:var(${c});--a:${Math.sqrt(v[m]/max)};--i:${i++}">${v[m]}</span>`:'<span class="cell"></span>').join("");
-  const mx=Math.max(...D.models.flatMap(r=>Object.values(r[1])));D.models.forEach(([n,v])=>h+=row(n,v,"--clay",mx));
-  h+='<span class="sep" style="color:var(--sky)">Jobb · modell på planlagte oppgaver</span>';
-  const wx=Math.max(...D.wmodels.flatMap(r=>Object.values(r[1])));D.wmodels.forEach(([n,v])=>h+=row(n,v,"--sky",wx));
-  $("models").innerHTML=h;
-})();
 $("duel").innerHTML='<span class="hd l pv" style="--i:0">Privat</span><span></span><span class="hd r jb" style="--i:0">Jobb</span>'+D.duel.map((r,i)=>
   `<span class="l" style="--i:${i+1}"><span class="n pv" style="font-weight:500">${r[1]}</span><small>${r[2]||""}</small></span><span class="m">${r[0]}</span><span class="r" style="--i:${i+1}"><span class="n jb" style="font-weight:500">${r[3]}</span><small>${r[4]||""}</small></span>`).join("");
-$("firsts").innerHTML=D.firsts.map((f,i)=>`<li style="--c:var(${f[0]?"--sky":"--clay"});--i:${i}"><span class="${f[0]?"j":"p"}"><b>${f[1]}</b>${f[2]}</span></li>`).join("");
-$("rec").innerHTML=D.rec.map((r,i)=>`<div style="--c:var(${r[0]?"--sky":"--clay"});--i:${i};--r:${i%2?3:-3}deg"><span class="n">${r[1]}</span><span>${r[2]}</span></div>`).join("");
 $("prog").innerHTML=SC.map(()=>"<i></i>").join("");
 
 /* ---------- blaing: scroll eller kort ---------- */
@@ -299,7 +270,8 @@ $("prev").onclick=()=>jump(cur-1);$("next").onclick=()=>jump(cur+1);
 addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown"){jump(cur+1);e.preventDefault()}if(e.key==="ArrowLeft"||e.key==="ArrowUp"){jump(cur-1);e.preventDefault()}});
 box.addEventListener("scroll",active,{passive:true});
 addEventListener("resize",()=>{const k=cur;layout();box.scrollLeft=k*box.clientWidth;active();if(reduce)requestAnimationFrame(frame)});
-layout();dots.forEach(d=>{const p=L.scatter.pos[d.i];d.x=p.x;d.y=p.y+ (reduce?0:H*.4)});
+layout();dots.forEach(d=>{const p=L.final.pos[d.i];d.x=p.x;d.y=p.y;d.al=1;d.r=L.final.rs[d.i]});
+setTimeout(()=>{introDone=true;if(cur===0){go.done=0;go(0)}},INTRO_MS);
 active();go(cur);requestAnimationFrame(frame);
 if(reduce){const o=go;go=function(i){o(i);requestAnimationFrame(frame)}}
 </script>
