@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Wrapped 2026</title>
+<meta name="description" content="Ett år med Claude på to kontoer, privat og jobb: 352 chatter som prikker, fra enkle oppslag til egne skills, planlagte oppgaver og agenter.">
+<meta property="og:title" content="Claude Wrapped 2026">
+<meta property="og:description" content="Ett år med Claude, én prikk per chat. Uoffisiell årsoppsummering.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://espenhk.github.io/claude-wrapped-2026/">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: papir + to kontofarger. Fast scene øverst (prikker eller panel), tekstkort som blar over nederst. Leire = privat, blå = jobb, overalt. */
+  --paper:#FAF9F5; --card:#F0EEE6; --ink:#141413; --muted:#6B6A63; --line:#DDD9CC;
+  --clay:#D97757; --sky:#4F86BD; --kraft:#C99A5B; --stone:#A09E94;
+  --display:"Newsreader","Iowan Old Style",Georgia,serif; --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#1C1B19;--card:#282724;--ink:#F3F1EA;--muted:#A8A69C;--line:#3B3A36;--clay:#E08A6B;--sky:#7FAAD6;--kraft:#D9B079;--stone:#8C8A82}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#1C1B19;--card:#282724;--ink:#F3F1EA;--muted:#A8A69C;--line:#3B3A36;--clay:#E08A6B;--sky:#7FAAD6;--kraft:#D9B079;--stone:#8C8A82}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+h1,h2{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0 0 10px} p:last-child{margin-bottom:0}
+.pv{color:var(--clay);font-weight:600} .jb{color:var(--sky);font-weight:600}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* scene */
+#stage{position:sticky;top:0;height:100vh;height:100svh;z-index:0;overflow:hidden}
+#dots{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:12px 16px 0;font-size:13px;z-index:3}
+.bar .brand{font-family:var(--display);font-size:17px;margin-right:auto;white-space:nowrap}
+.bar .lg{display:flex;gap:10px;color:var(--muted)} .bar .lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.bar button{font:500 13px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.prog{position:absolute;top:46px;left:16px;right:16px;display:flex;gap:3px;z-index:3}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line);transition:background .3s}.prog i.on{background:var(--ink)}
+.zone{position:absolute;left:0;right:0;top:60px;height:calc(56% - 60px);max-width:720px;margin:0 auto;padding:0 16px}
+.panel{position:absolute;inset:0 16px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.panel.on{opacity:1;transform:none}
+
+/* tekst som blar over */
+#steps{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.step{min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;padding:0 14px 7vh}
+.step:first-child{min-height:100vh;min-height:100svh}
+.card{pointer-events:auto;width:100%;max-width:560px;background:color-mix(in srgb,var(--paper) 93%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.card .eb{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.card h2{font-size:clamp(24px,6.4vw,32px);line-height:1.1;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px} .card p b{color:var(--ink);font-weight:600}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px} .card li{margin-bottom:5px}
+.hint{display:inline-block;margin-top:10px;font-size:13px;color:var(--muted);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}} body.cards .hint{animation-name:nudgex}@keyframes nudgex{50%{transform:translateX(6px)}}
+.nav{display:none}
+
+/* kortvisning */
+body.cards{height:100%;overflow:hidden} html:has(body.cards){height:100%}
+body.cards #stage{position:fixed;inset:0;height:auto}
+body.cards #steps{position:fixed;left:0;right:0;bottom:0;top:55%;margin:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;pointer-events:auto;scrollbar-width:none}
+body.cards #steps::-webkit-scrollbar{display:none}
+body.cards .step{flex:0 0 100%;min-width:0;min-height:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;align-items:stretch;padding:6px 16px 58px}
+body.cards .card{max-height:100%;overflow-y:auto;transform:rotate(var(--rot,0deg)) translateY(var(--dy,0px));transform-origin:50% 120%;box-shadow:0 18px 40px -20px rgba(0,0,0,.45)}
+body.cards .nav{display:flex;position:fixed;left:16px;right:16px;bottom:12px;z-index:4;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.nav button{width:40px;height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;cursor:pointer}
+.nav button:disabled{opacity:.35}
+
+/* paneler */
+#p-title h1{font-size:clamp(56px,17vw,118px);line-height:.9;letter-spacing:-.03em}
+#p-title h1 em{font-style:italic;color:var(--clay)} #p-title h1 span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+#p-title h1 span:nth-child(2){animation-delay:.12s}#p-title h1 span:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(.35em) rotate(2deg);opacity:0}to{transform:none;opacity:1}}
+#p-title p{margin-top:14px;font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.chart svg{display:block;width:100%;height:auto;max-height:100%;overflow:visible}
+.chart text{font:10px var(--body);fill:var(--muted)} .chart .v{fill:var(--ink);font-weight:600}
+.chart rect.b{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.02);transition:transform .9s cubic-bezier(.2,.8,.2,1)} .panel.on rect.b{transform:none}
+.ckey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}.ckey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.mgrid{display:grid;grid-template-columns:78px repeat(9,1fr);gap:4px;font-size:11px;align-items:center}
+.mgrid .h{color:var(--muted);text-align:center}.mgrid .mn{font-weight:500;font-size:12.5px}
+.cell{aspect-ratio:1.25;border-radius:5px;background:var(--card);display:grid;place-items:center;font-size:10.5px;color:#fff;font-variant-numeric:tabular-nums}
+.cell[data-n]{background:color-mix(in srgb,var(--c) calc(30% + var(--a)*70%),var(--card));transform:scale(.3);transition:transform .5s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i)*45ms)} .panel.on .cell[data-n]{transform:none}
+.mgrid .sep{grid-column:1/-1;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;margin-top:6px}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;gap:9px 10px;align-items:center}
+.duel .hd{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:600}
+.duel .l{text-align:right}.duel .m{font-size:12px;color:var(--muted);text-align:center;max-width:118px;line-height:1.25}
+.duel .n{font-family:var(--display);font-size:clamp(26px,7.4vw,36px);line-height:1;font-variant-numeric:tabular-nums}
+.duel small{display:block;font:12px/1.2 var(--body);color:var(--muted)}
+.duel .l,.duel .r{opacity:0;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*90ms)} .duel .l{transform:translateX(-18px)}.duel .r{transform:translateX(18px)}
+.panel.on .duel .l,.panel.on .duel .r{opacity:1;transform:none}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:5px;position:relative}
+.tl::before{content:"";position:absolute;left:50%;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:1fr 14px 1fr;gap:8px;align-items:start;font-size:12.5px;line-height:1.25}
+.tl li::before{content:"";grid-column:2;grid-row:1;width:10px;height:10px;border-radius:50%;margin:3px 2px 0;background:var(--c);box-shadow:0 0 0 3px var(--paper)}
+.tl .p{grid-column:1;grid-row:1;text-align:right}.tl .j{grid-column:3;grid-row:1}
+.tl b{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--c);font-weight:600}
+.tl li{opacity:0;transition:opacity .4s;transition-delay:calc(var(--i)*70ms)} .panel.on .tl li{opacity:1}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rec div{background:var(--card);border-radius:12px;padding:10px;min-width:0;border-top:3px solid var(--c);transform:scale(.85) rotate(var(--r));opacity:0;transition:transform .6s cubic-bezier(.2,1.3,.4,1),opacity .4s;transition-delay:calc(var(--i)*80ms)}
+.panel.on .rec div{transform:none;opacity:1}
+.rec .n{font-family:var(--display);font-size:30px;line-height:1;color:var(--c);display:block}.rec span{font-size:11.5px;line-height:1.25;color:var(--muted);display:block;margin-top:4px}
+</style>
+</head>
+<body class="cards">
+
+<div id="stage">
+  <canvas id="dots" aria-label="En prikk per chat. Prikkene ordner seg etter tid, tema, klokkeslett og ukedag etter hvert som du blar."></canvas>
+  <div class="bar">
+    <span class="brand">Wrapped 2026</span>
+    <span class="lg"><span><i style="background:var(--clay)"></i>Privat</span><span><i style="background:var(--sky)"></i>Jobb</span></span>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+  <div class="zone">
+    <div class="panel on" id="p-title"><h1><span>Claude</span> <span><em>Wrapped</em></span> <span>2026</span></h1><p>Espen × Claude · uoffisiell årsoppsummering</p></div>
+    <div class="panel chart" id="p-commits"><div id="commits"></div><div class="ckey" id="ckey"></div></div>
+    <div class="panel" id="p-models"><div class="mgrid" id="models"></div></div>
+    <div class="panel" id="p-duel"><div class="duel" id="duel"></div></div>
+    <div class="panel" id="p-firsts"><ul class="tl" id="firsts"></ul></div>
+    <div class="panel" id="p-rec"><div class="rec" id="rec"></div></div>
+  </div>
+</div>
+
+<main id="steps">
+  <section class="step"><div class="card"><div class="eb">Ett år · to kontoer</div><h2>352 chatter, én prikk for hver</h2><p><span class="pv">Leire</span> er den private kontoen, <span class="jb">blå</span> er jobbkontoen. Året startet med enkle oppslag og sluttet med skills, planlagte oppgaver og agenter som jobber mens du gjør noe annet.</p><span class="hint" id="hint">Sveip videre →</span></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Året på én linje</div><h2>Privat over streken, jobb under</h2><p>Hver prikk ligger på dagen chatten sist ble brukt. Januar og februar er tomme i historikken. Jobbkontoen kom til 2. november og fylte en hel måned på null tid.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Mars til mai · <span class="pv">27 chatter</span></div><h2>Oppslagsverket</h2><p>Spør, søk, dobbeltsjekk. Git-rydding, en regnearkformel, utstyr som ikke virket og en lesesirkel om spill-KI. Koden ble skrevet andre steder.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Juni til september · <span class="pv">95 chatter</span></div><h2>Hverdagsverktøyet</h2><p>En iOS-snarvei med egen systemprompt laget pakkelister på løpende bånd, tolv bare i juni. Smarthus, e-bokleser og reiser fylte resten. I august ble to nattlige kodeagenter tegnet opp.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">24. og 25. oktober</div><h2>Vendepunktet</h2><p>Første egne skill på lørdagen. Søndagen: fem skills til, første planlagte oppgave, første underagenter og <b>13 chatter på én dag</b>. Etter dette bygger du verktøy i stedet for å stille spørsmål.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">November og desember · <span class="pv">77</span> + <span class="jb">104</span></div><h2>Ny jobb, dobbelt opp</h2><p>Privat ble skills rutine: kamptur-planleggeren gikk i 31 chatter, og widgets på hjemskjermen ble matet av planlagte oppgaver. På jobb begynte det med terminalfeil på ny Mac og endte med faste morgenrutiner. November hadde <span class="jb">84</span> jobbchatter mot <span class="pv">43</span> private.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Hva det handlet om</div><h2>Samme hode, to bruksmønstre</h2><p>Privat fyller hverdag og reise over halvparten. På jobb ligger tyngden på fag, kode og oppsett av Claude selv. Reise og fotball finnes nesten bare på venstre side.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Døgnet</div><h2>Privat klokka 23, jobb klokka 13</h2><p>De private chattene hoper seg opp i timen før midnatt, med en egen topp tidlig om morgenen. Jobbchattene samler seg rundt lunsj og tar nesten helt slutt etter klokka 18.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Uka</div><h2>Søndag mot onsdag</h2><p>Privat er søndag den klare favoritten. På jobb topper onsdag, men ti jobbchatter ble likevel sist rørt på en søndag.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Chat og Code</div><h2>Våren tilhørte Lovable. Vinteren tilhører Claude.</h2><p>Commit-loggen i de offentlige repoene dine viser skiftet. I april sto Claude bak 10 % av committene. I desember var andelen 78 %, og Lovable sto på null. Code-økter på jobb lar seg ikke telle herfra.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Modeller</div><h2>Åtte modeller satte navnet sitt i koden</h2><p>Privat gjorde Sonnet grovarbeidet hele veien, Opus 5.5 hadde november og Fable 5.2 tok over i desember. På jobb går de planlagte oppgavene mest på Opus 5.5.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Side om side</div><h2>Jobben lærte av fritiden</h2><p>Privat gikk det nesten åtte måneder fra første chat i historikken til første planlagte oppgave. På jobb tok det én dag. Der ble det satt opp <span class="jb">35</span> planlagte oppgaver på to måneder.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Første gang</div><h2>To tidslinjer som møtes i november</h2><p>Det som tok et halvt år å oppdage privat, var på plass på jobb i løpet av de første ukene.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Små rekorder</div><h2>Tre fra hver side</h2><p>Mest gjenstridige plan gikk til bortekampen som ble planlagt åtte ganger på fem dager. På jobb gikk seks kurs unna på to dager.</p></div></section>
+
+  <section class="step"><div class="card"><div class="eb">Godt nytt år</div><h2>Fra oppslagsverk til eget system på ti måneder</h2><p><b>352 chatter</b> på to kontoer og <b>518 commits</b> skrevet sammen med Claude. Privat ble det seks egne skills og en kamptur-planlegger som gikk i 31 chatter. På jobb ble det 35 planlagte oppgaver på to måneder. I 2027 starter du der 2026 sluttet.</p></div></section>
+</main>
+
+<div class="nav"><button id="prev" type="button" aria-label="Forrige kort">←</button><span id="count"></span><button id="next" type="button" aria-label="Neste kort">→</button></div>
+
+<script>
+const D={"dots":[[0,62,12,1,5],[0,73,11,5,3],[0,73,13,5,4],[0,73,14,5,4],[0,74,11,6,1],[0,74,13,6,1],[0,75,7,0,3],[0,75,23,0,1],[0,77,6,2,1],[0,92,10,3,1],[0,92,14,3,1],[0,93,14,4,4],[0,93,18,4,5],[0,98,8,2,1],[0,98,19,2,1],[0,108,14,5,1],[0,111,7,1,3],[0,111,7,1,1],[0,117,17,0,5],[0,119,8,2,4],[0,140,7,2,3],[0,140,8,2,2],[0,140,15,2,0],[0,142,1,4,5],[0,144,22,6,4],[0,145,17,0,4],[0,145,17,0,4],[0,152,13,0,3],[0,152,13,0,3],[0,155,23,3,1],[0,156,20,4,1],[0,156,20,4,1],[0,163,23,4,1],[0,168,2,2,0],[0,168,22,2,3],[0,169,23,3,4],[0,169,23,3,4],[0,169,23,3,1],[0,171,0,5,3],[0,172,17,6,0],[0,173,0,0,2],[0,173,23,0,0],[0,173,23,0,0],[0,173,23,0,0],[0,173,23,0,0],[0,173,23,0,0],[0,173,23,0,0],[0,173,23,0,0],[0,173,23,0,0],[0,174,0,1,0],[0,174,19,1,1],[0,175,1,2,1],[0,175,18,2,0],[0,175,18,2,0],[0,176,14,3,1],[0,183,19,3,0],[0,183,19,3,0],[0,190,19,3,1],[0,190,22,3,3],[0,191,10,4,5],[0,191,13,4,1],[0,191,19,4,5],[0,191,20,4,1],[0,193,13,6,5],[0,197,13,3,5],[0,199,5,5,4],[0,209,11,1,1],[0,209,21,1,1],[0,209,21,1,1],[0,209,21,1,1],[0,209,23,1,4],[0,210,1,2,5],[0,210,3,2,4],[0,210,14,2,1],[0,211,0,3,5],[0,211,0,3,1],[0,211,9,3,4],[0,211,17,3,1],[0,211,20,3,0],[0,212,8,4,0],[0,212,15,4,5],[0,213,9,5,1],[0,213,10,5,1],[0,213,12,5,1],[0,213,15,5,1],[0,213,17,5,1],[0,213,18,5,0],[0,213,18,5,0],[0,213,18,5,1],[0,214,8,6,0],[0,214,8,6,3],[0,216,3,1,4],[0,216,13,1,1],[0,221,0,6,3],[0,223,19,1,1],[0,226,0,4,4],[0,226,0,4,4],[0,226,16,4,5],[0,226,22,4,5],[0,228,14,6,4],[0,228,21,6,2],[0,229,19,0,5],[0,229,22,0,1],[0,231,3,2,2],[0,231,5,2,2],[0,231,13,2,4],[0,236,7,0,3],[0,243,20,0,5],[0,244,21,1,1],[0,245,20,2,5],[0,256,20,6,1],[0,256,20,6,4],[0,256,22,6,0],[0,257,18,0,1],[0,258,21,1,5],[0,259,0,2,1],[0,259,8,2,4],[0,260,22,3,1],[0,261,20,4,5],[0,262,7,5,1],[0,265,2,1,0],[0,265,4,1,1],[0,277,19,6,1],[0,278,22,0,1],[0,280,7,2,5],[0,280,7,2,5],[0,284,1,6,1],[0,284,9,6,2],[0,284,9,6,1],[0,284,10,6,1],[0,284,11,6,2],[0,284,12,6,1],[0,285,17,0,5],[0,286,17,1,5],[0,288,6,3,1],[0,293,8,1,0],[0,294,0,2,0],[0,295,14,3,5],[0,295,17,3,5],[0,296,10,4,1],[0,296,11,4,1],[0,296,11,4,5],[0,296,13,4,5],[0,296,14,4,5],[0,296,14,4,0],[0,297,5,5,0],[0,297,11,5,2],[0,297,12,5,2],[0,298,10,6,2],[0,298,10,6,2],[0,298,10,6,2],[0,298,10,6,0],[0,298,10,6,2],[0,298,10,6,2],[0,298,15,6,5],[0,298,15,6,0],[0,298,16,6,0],[0,298,16,6,2],[0,298,17,6,0],[0,298,18,6,2],[0,298,20,6,2],[0,299,6,0,0],[0,299,20,0,2],[0,299,23,0,0],[0,300,0,1,2],[0,300,0,1,0],[0,300,6,1,1],[0,300,7,1,0],[0,300,8,1,0],[0,300,17,1,0],[0,302,7,3,0],[0,305,10,6,0],[0,305,14,6,0],[0,305,14,6,2],[0,305,15,6,0],[0,305,16,6,0],[0,305,18,6,0],[0,305,21,6,0],[0,305,23,6,0],[0,306,2,0,0],[0,306,2,0,0],[0,306,17,0,5],[0,306,21,0,0],[0,306,22,0,5],[0,306,22,0,5],[0,307,17,1,1],[0,307,20,1,1],[0,308,0,2,1],[0,308,0,2,0],[0,308,8,2,0],[0,308,16,2,0],[0,309,1,3,0],[0,309,12,3,0],[0,309,13,3,0],[0,310,17,4,0],[0,310,21,4,5],[0,311,1,5,1],[0,311,13,5,1],[0,311,20,5,5],[0,311,22,5,4],[0,311,23,5,4],[0,311,23,5,4],[0,312,13,6,0],[0,312,14,6,0],[0,321,7,1,1],[0,321,19,1,0],[0,322,7,2,1],[0,322,9,2,4],[0,325,11,5,0],[0,325,12,5,1],[0,325,13,5,2],[0,325,13,5,5],[0,325,14,5,1],[0,325,15,5,4],[0,341,20,0,1],[0,341,21,0,1],[0,342,7,1,5],[0,343,16,2,5],[0,349,17,1,1],[0,352,16,4,2],[0,352,16,4,0],[0,352,17,4,2],[0,352,20,4,1],[0,353,19,5,2],[0,354,12,6,1],[0,354,14,6,2],[0,354,21,6,3],[0,356,10,1,1],[0,356,14,1,1],[0,356,16,1,3],[0,356,16,1,3],[0,356,17,1,0],[0,357,1,2,3],[0,357,12,2,0],[0,363,1,1,1],[0,363,13,1,1],[0,363,17,1,5],[0,363,20,1,5],[0,364,2,2,1],[0,364,11,2,0],[0,364,12,2,1],[0,364,13,2,0],[0,364,13,2,1],[0,364,14,2,2],[0,365,1,3,5],[0,365,11,3,0],[0,365,12,3,5],[0,365,14,3,5],[1,306,9,2,5],[1,306,11,6,4],[1,307,13,3,5],[1,307,9,2,5],[1,307,17,1,4],[1,308,11,3,1],[1,308,8,1,1],[1,308,10,4,4],[1,309,9,4,5],[1,309,12,1,1],[1,309,16,2,0],[1,310,11,4,4],[1,310,15,6,1],[1,310,13,1,5],[1,311,15,3,2],[1,311,13,2,5],[1,311,15,1,2],[1,312,10,3,4],[1,312,13,4,4],[1,312,6,1,1],[1,313,9,0,1],[1,313,13,3,0],[1,313,9,6,1],[1,314,13,3,5],[1,314,16,1,4],[1,314,7,6,5],[1,315,15,0,4],[1,315,19,4,1],[1,315,13,3,5],[1,316,9,3,5],[1,316,16,3,4],[1,316,15,4,2],[1,317,12,1,0],[1,317,13,2,5],[1,317,9,1,2],[1,318,14,2,5],[1,318,13,1,4],[1,318,13,5,5],[1,319,12,2,4],[1,319,9,2,2],[1,319,13,2,3],[1,320,10,0,4],[1,320,10,3,2],[1,321,7,6,2],[1,321,13,4,4],[1,321,12,3,2],[1,322,11,4,4],[1,322,13,2,5],[1,322,16,2,2],[1,323,17,3,1],[1,323,15,0,2],[1,323,13,4,1],[1,324,9,3,5],[1,324,9,3,2],[1,324,11,1,4],[1,325,12,4,2],[1,325,12,0,5],[1,325,16,0,2],[1,326,20,3,5],[1,326,12,6,2],[1,326,13,0,5],[1,327,13,0,5],[1,327,9,2,1],[1,327,7,2,4],[1,328,7,1,5],[1,328,12,3,4],[1,328,12,3,0],[1,329,11,6,4],[1,329,13,2,4],[1,329,16,6,4],[1,330,20,1,2],[1,330,15,3,5],[1,330,15,1,5],[1,331,13,2,4],[1,331,13,4,5],[1,331,16,1,1],[1,332,12,6,4],[1,332,15,4,5],[1,332,14,2,2],[1,333,14,4,4],[1,333,19,1,5],[1,333,9,4,5],[1,334,12,5,0],[1,334,15,6,4],[1,335,10,2,5],[1,336,15,2,4],[1,337,14,1,5],[1,338,12,2,1],[1,339,12,0,5],[1,341,12,1,4],[1,342,13,5,4],[1,343,8,2,5],[1,344,14,2,2],[1,345,10,0,1],[1,346,12,0,1],[1,347,10,3,4],[1,348,8,2,5],[1,349,7,0,2],[1,350,17,2,5],[1,352,10,2,1],[1,353,9,1,5],[1,354,10,3,4],[1,355,17,1,4],[1,356,15,0,5]],"commits":[{"human":0},{"human":22},{"human":34},{"human":155,"claude":93,"copilot":26,"lovable":657},{"human":133,"lovable":410,"copilot":110,"claude":10},{"human":84,"claude":36,"copilot":1,"lovable":227},{"human":33,"claude":12,"lovable":447},{"claude":22,"human":73},{"human":0},{"claude":15,"human":6,"lovable":37},{"claude":128,"human":22},{"claude":202,"human":57}],"models":[["Sonnet 4.6",{"4":2,"6":3}],["Sonnet 5",{"7":1,"8":10}],["Fable 5",{"7":16}],["Opus 5.5",{"10":10,"11":83,"12":9}],["Sonnet 5.5",{"10":6,"11":71,"12":125}],["Haiku 5.5",{"11":8}],["Fable 5.2",{"11":4,"12":209}],["Sonnet 5.6",{"12":47}]],"wmodels":[["Opus 5.5",{"11":3,"12":6}],["Sonnet 5.5",{"11":3}]],"duel":[["chatter i historikken",248,"mars til desember",104,"november og desember"],["chatter i november",43,"",84,""],["connectors i bruk",14,"",10,""],["mest brukte kobling",26,"Kiwi.com",17,"Slack"],["dager fra første chat til første planlagte oppgave",236,"",1,""]],"firsts":[[0,"april","Gmail kobles på"],[0,"juni","iOS-snarvei kaller Claude"],[0,"august","Nattlige kodeagenter tegnes"],[0,"24. oktober","Første egne skill"],[0,"25. oktober","Planlagt oppgave og underagenter"],[1,"2. november","Første jobbchat"],[1,"3. november","Første planlagte oppgave"],[1,"18. november","Første egne skill"],[0,"desember","Widgets og et agentlag"],[1,"desember","Tavle som starter en oppgave"]],"rec":[[0,"13","chatter på én dag, 25. oktober"],[0,"8×","samme bortekamp planlagt på fem dager"],[0,"58","Claude-commits 18. desember"],[1,"11","chatter på én dag, 18. november"],[1,"6","kurs fullført på to dager"],[1,"35","planlagte oppgaver satt opp"]]};
+const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const MN=["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"],MS=[1,32,60,91,121,152,182,213,244,274,305,335,366];
+const svg=(t,a={},h)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);if(h!=null)e.textContent=h;return e};
+
+/* ---------- scener ---------- */
+const all=()=>1,rng=(a,b,acct)=>d=>(d.doy>=a&&d.doy<=b&&(acct==null||d.a===acct))?1:.13;
+const SC=[
+ {lay:"scatter",al:()=>.55,panel:"p-title"},
+ {lay:"time",al:all},
+ {lay:"time",al:rng(60,151,0)},
+ {lay:"time",al:rng(152,273,0)},
+ {lay:"time",al:rng(297,298,0),big:d=>d.a===0&&d.doy>=297&&d.doy<=298,ann:[{col:59,side:0,text:"25. okt"}]},
+ {lay:"time",al:rng(305,366)},
+ {lay:"theme",al:all},
+ {lay:"hour",al:all,ann:[{col:23,side:0,text:"kl. 23"},{col:13,side:1,text:"kl. 13"}]},
+ {lay:"week",al:all,ann:[{col:6,side:0,text:"46"},{col:2,side:1,text:"24"}]},
+ {lay:"scatter",al:()=>.09,panel:"p-commits"},
+ {lay:"scatter",al:()=>.09,panel:"p-models"},
+ {lay:"scatter",al:()=>.09,panel:"p-duel"},
+ {lay:"scatter",al:()=>.09,panel:"p-firsts"},
+ {lay:"scatter",al:()=>.09,panel:"p-rec"},
+ {lay:"final",al:()=>1,fw:1}
+];
+const dots=D.dots.map((v,i)=>({a:v[0],doy:v[1],h:v[2],wd:v[3],g:v[4],i,x:0,y:0,al:0,r:2,ph:(i*2.399)%6.283,sp:.055+((i*37)%17)/400}));
+const GN=["Reise","Hverdag og hjem","Claude-oppsett","Fotball","Kode og fag","Nysgjerrighet"];
+let W=0,H=0,Z={},L={},cur=0,tChange=performance.now(),fwNext=0,rockets=[],sparks=[];
+const cv=$("dots"),cx=cv.getContext("2d");
+
+function hist(key,ncols,wide,labels){
+  const x0=14,x1=W-14,colW=(x1-x0)/ncols,cnt=[Array(ncols).fill(0),Array(ncols).fill(0)];
+  const step0=Math.max(3.6,Math.min(7.4,colW/wide*.96));
+  dots.forEach(d=>cnt[d.a][key(d)]++);
+  const up=Math.ceil(Math.max(...cnt[0])/wide),dn=Math.ceil(Math.max(...cnt[1])/wide),band=18;
+  const step=Math.min(step0,(Z.h-band-24)/(up+dn)),r=Math.min(step0,step)*.43;
+  const top=Z.y+12+(Z.h-24-band-(up+dn)*step)/2,by=top+up*step,k=[Array(ncols).fill(0),Array(ncols).fill(0)],pos=[];
+  dots.forEach(d=>{const c=key(d),n=k[d.a][c]++,sub=n%wide,row=Math.floor(n/wide);
+    pos[d.i]={x:x0+c*colW+(colW-wide*step0)/2+(sub+.5)*step0,y:d.a?by+band+(row+.5)*step:by-(row+.5)*step}});
+  return {pos,r,by,band,colW,x0,step,wide,cnt,labels,top,bot:by+band+dn*step};
+}
+function layout(){
+  const dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const zw=Math.min(W,720);Z={x:(W-zw)/2,w:zw,y:60,h:H*.56-60};
+  const save=W;W=zw; // histogrammer i sonens bredde
+  L.time=hist(d=>Math.min(72,Math.floor((d.doy-1)/5)),73,1,MS.slice(0,12).map((s,i)=>[(s-1)/5+3,MN[i]]));
+  L.hour=hist(d=>d.h,24,2,[[.5,"00"],[6.5,"06"],[12.5,"12"],[18.5,"18"],[23.5,"23"]]);
+  L.week=hist(d=>d.wd,7,Math.max(3,Math.floor(((zw-28)/7-8)/7)),["man","tir","ons","tor","fre","lør","søn"].map((n,i)=>[i+.5,n]));
+  W=save;[L.time,L.hour,L.week].forEach(l=>{l.pos.forEach(p=>p.x+=Z.x);l.x0+=Z.x});
+  // tema: sommerfugl
+  const tot=GN.map((_,g)=>[0,1].map(a=>dots.filter(d=>d.g===g&&d.a===a).length)),ord=GN.map((_,g)=>g).sort((p,q)=>tot[q][0]+tot[q][1]-tot[p][0]-tot[p][1]);
+  const rowH=(Z.h-6)/6,rows=3,st=Math.min(6.6,(zw/2-34)/Math.ceil(75/rows),(rowH-20)/rows),k=GN.map(()=>[0,0]),mid=Z.x+zw/2;L.theme={pos:[],r:st*.43,ord,tot,rowH,st,mid};
+  dots.forEach(d=>{const n=k[d.g][d.a]++,c=Math.floor(n/rows),rw=n%rows,ri=ord.indexOf(d.g);
+    L.theme.pos[d.i]={x:mid+(d.a?1:-1)*(7+(c+.5)*st),y:Z.y+6+ri*rowH+17+(rw+.5)*st}});
+  // spredt + prikkskrift
+  L.scatter={pos:dots.map(d=>({x:Z.x+14+((d.i*9301+49297)%233280)/233280*(zw-28),y:Z.y+8+((d.i*7919+1013)%104729)/104729*(Z.h-16)})),r:Math.max(2.4,zw/150)};
+  const F={C:".###.#...##....#....#....#...#.###.",L:"#....#....#....#....#....#....#####",A:".###.#...##...#######...##...##...#",U:"#...##...##...##...##...##...#.###.",D:"####.#...##...##...##...##...#####.",E:"######....#....####.#....#....#####","2":".###.#...#....#...#...#...#...#####","0":".###.#...##..###.#.###..##...#.###.","6":".###.#....#....####.#...##...#.###."};
+  const pts=(txt,pitch,y0)=>{const cols=txt.length*6-1,x0=Z.x+(zw-cols*pitch)/2,o=[];[...txt].forEach((ch,ci)=>{for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(F[ch][r*5+c]==="#")o.push({x:x0+(ci*6+c+.5)*pitch,y:y0+(r+.5)*pitch})});return o};
+  const p1=Math.min((zw-36)/35,(Z.h-30)/15.5),p2=p1*1.05,top=Z.y+(Z.h-(7*p1+1.5*p1+7*p2))/2,A=pts("CLAUDE",p1,top),B=pts("2026",p2,top+8.5*p1),off=[[0,0],[.27,.27],[-.27,.27],[.27,-.27]];let i0=0,i1=0;
+  L.final={pos:[],r:Math.max(1.7,p1*.2)};
+  dots.forEach(d=>{const P=d.a?B:A,n=d.a?i1++:i0++,q=P[n%P.length],o=off[Math.floor(n/P.length)%4],pt=d.a?p2:p1;L.final.pos[d.i]={x:q.x+o[0]*pt,y:q.y+o[1]*pt}});
+}
+function go(i){i=Math.max(0,Math.min(SC.length-1,i));if(i===cur&&go.done)return;go.done=1;cur=i;tChange=performance.now();
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===SC[i].panel));
+  [...$("prog").children].forEach((e,j)=>e.classList.toggle("on",j<=i));
+  $("count").textContent=(i+1)+" / "+SC.length;$("prev").disabled=i===0;$("next").disabled=i===SC.length-1}
+
+function frame(now){
+  const s=SC[cur],l=L[s.lay],col=[css("--clay"),css("--sky")],muted=css("--muted"),line=css("--line"),la=Math.min(1,(now-tChange)/700);
+  cx.clearRect(0,0,W,H);
+  // etiketter
+  cx.font="11px "+css("--body").split(",")[0]+",system-ui,sans-serif";cx.textBaseline="middle";
+  if(l.labels){cx.globalAlpha=la;cx.fillStyle=muted;cx.textAlign="center";
+    l.labels.forEach(([c,t])=>cx.fillText(t,l.x0+c*l.colW,l.by+l.band/2));
+    cx.strokeStyle=line;cx.lineWidth=1;cx.beginPath();cx.moveTo(l.x0,l.by+.5);cx.lineTo(l.x0+l.colW*l.cnt[0].length,l.by+.5);cx.moveTo(l.x0,l.by+l.band-.5);cx.lineTo(l.x0+l.colW*l.cnt[0].length,l.by+l.band-.5);cx.stroke();
+    cx.font="600 11px system-ui,sans-serif";cx.textAlign="left";cx.fillStyle=col[0];cx.fillText("PRIVAT",l.x0,Math.max(Z.y+8,l.top-12));cx.fillStyle=col[1];cx.fillText("JOBB",l.x0,Math.min(Z.y+Z.h-6,l.bot+12));
+    (s.ann||[]).forEach(a=>{const n=Math.ceil(l.cnt[a.side][a.col]/l.wide),x=l.x0+(a.col+.5)*l.colW,y=a.side?l.by+l.band+n*l.step+10:l.by-n*l.step-10;
+      cx.fillStyle=col[a.side];cx.textAlign=x>W-50?"right":"center";cx.fillText(a.text,x>W-50?l.x0+l.colW*l.cnt[0].length:x,y)});
+  }
+  if(s.lay==="theme"){cx.globalAlpha=la;const t=L.theme;
+    t.ord.forEach((g,ri)=>{const y=Z.y+6+ri*t.rowH+7;cx.font="500 12px system-ui,sans-serif";cx.textAlign="center";cx.fillStyle=css("--ink");cx.fillText(GN[g],t.mid,y);
+      cx.font="600 11px system-ui,sans-serif";cx.fillStyle=col[0];cx.textAlign="right";cx.fillText(t.tot[g][0],t.mid-62,y);cx.fillStyle=col[1];cx.textAlign="left";cx.fillText(t.tot[g][1],t.mid+62,y)});
+    cx.strokeStyle=line;cx.beginPath();cx.moveTo(t.mid,Z.y+18);cx.lineTo(t.mid,Z.y+Z.h);cx.stroke()}
+  cx.globalAlpha=1;
+  // fyrverkeri bak prikkene
+  if(s.fw&&!reduce&&now-fwNext>0){fwNext=now+350+Math.random()*650;const c=[col[0],col[1],css("--kraft")][Math.floor(Math.random()*3)];
+    rockets.push({x:Z.x+30+Math.random()*(Z.w-60),y:H*.6,ty:Z.y+10+Math.random()*Z.h*.55,c})}
+  for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.y-=7;cx.globalAlpha=.7;cx.fillStyle=r.c;cx.fillRect(r.x-1,r.y,2,12);
+    if(r.y<=r.ty){rockets.splice(i,1);const n=30+Math.floor(Math.random()*16),v=2.2+Math.random()*1.8;for(let k=0;k<n;k++){const a=k/n*6.283,sp=v*(.55+Math.random()*.6);sparks.push({x:r.x,y:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:r.c})}}}
+  for(let i=sparks.length-1;i>=0;i--){const p=sparks[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.972;p.vy=p.vy*.972+.045;p.life-=.011;if(p.life<=0){sparks.splice(i,1);continue}
+    cx.globalAlpha=Math.min(1,p.life*1.1);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,1.5+p.life*1.9,0,6.3);cx.fill()}
+  cx.globalAlpha=1;
+  // prikker
+  const tt=now/1000;
+  for(const d of dots){let p=l.pos[d.i];
+    const big=s.big&&s.big(d),tr=l.r*(big?1.55:1),ta=s.al(d),k=reduce?1:d.sp;
+    d.x+=(p.x-d.x)*k;d.y+=(p.y-d.y)*k;d.al+=(ta-d.al)*(reduce?1:.09);d.r+=(tr-d.r)*(reduce?1:.1);
+    const loose=s.lay==="scatter"?1:s.lay==="final"?.06:.18,bx=reduce?0:Math.cos(tt*.7+d.ph)*6*loose,by=reduce?0:Math.sin(tt*.9+d.ph*1.3)*7*loose+(big?Math.sin(tt*5+d.ph)*1.5:0);
+    cx.globalAlpha=d.al;cx.fillStyle=col[d.a];cx.beginPath();cx.arc(d.x+bx,d.y+by,d.r,0,6.3);cx.fill()}
+  cx.globalAlpha=1;
+  if(!reduce||now-tChange<50)requestAnimationFrame(frame);
+}
+
+/* ---------- paneler ---------- */
+(function(){ // commits
+  const K=[["lovable","Lovable","--kraft"],["copilot","Copilot","--stone"],["human","For hånd","--ink"],["claude","Claude","--clay"]];
+  const w=360,h=210,b=w/12,tot=D.commits.map(m=>K.reduce((s,k)=>s+(m[k[0]]||0),0)),max=Math.max(...tot),s=svg("svg",{viewBox:`0 0 ${w} ${h}`,role:"img","aria-label":"Commits per måned fordelt på hvem som skrev dem"});
+  D.commits.forEach((m,i)=>{let y=h-20;K.forEach(k=>{const v=m[k[0]]||0,hh=v/max*(h-44);if(!v)return;y-=hh;const r=svg("rect",{class:"b",x:i*b+4,y,width:b-8,height:hh,fill:`var(${k[2]})`});r.style.transitionDelay=i*45+"ms";s.append(r)});
+    if(tot[i])s.append(svg("text",{class:"v",x:i*b+b/2,y:y-5,"text-anchor":"middle"},tot[i]));s.append(svg("text",{x:i*b+b/2,y:h-5,"text-anchor":"middle"},MN[i]))});
+  $("commits").append(s);$("ckey").innerHTML=K.map(k=>`<span><i style="background:var(${k[2]})"></i>${k[1]}</span>`).join("");
+})();
+(function(){ // modeller
+  const ms=[4,5,6,7,8,9,10,11,12];let h='<span class="sep" style="color:var(--clay);margin-top:0">Privat · medforfatter i commits</span><span></span>'+ms.map(m=>`<span class="h">${MN[m-1]}</span>`).join(""),i=0;
+  const row=(n,v,c,max)=>`<span class="mn">${n}</span>`+ms.map(m=>v[m]?`<span class="cell" data-n style="--c:var(${c});--a:${Math.sqrt(v[m]/max)};--i:${i++}">${v[m]}</span>`:'<span class="cell"></span>').join("");
+  const mx=Math.max(...D.models.flatMap(r=>Object.values(r[1])));D.models.forEach(([n,v])=>h+=row(n,v,"--clay",mx));
+  h+='<span class="sep" style="color:var(--sky)">Jobb · modell på planlagte oppgaver</span>';
+  const wx=Math.max(...D.wmodels.flatMap(r=>Object.values(r[1])));D.wmodels.forEach(([n,v])=>h+=row(n,v,"--sky",wx));
+  $("models").innerHTML=h;
+})();
+$("duel").innerHTML='<span class="hd l pv" style="--i:0">Privat</span><span></span><span class="hd r jb" style="--i:0">Jobb</span>'+D.duel.map((r,i)=>
+  `<span class="l" style="--i:${i+1}"><span class="n pv" style="font-weight:500">${r[1]}</span><small>${r[2]||""}</small></span><span class="m">${r[0]}</span><span class="r" style="--i:${i+1}"><span class="n jb" style="font-weight:500">${r[3]}</span><small>${r[4]||""}</small></span>`).join("");
+$("firsts").innerHTML=D.firsts.map((f,i)=>`<li style="--c:var(${f[0]?"--sky":"--clay"});--i:${i}"><span class="${f[0]?"j":"p"}"><b>${f[1]}</b>${f[2]}</span></li>`).join("");
+$("rec").innerHTML=D.rec.map((r,i)=>`<div style="--c:var(${r[0]?"--sky":"--clay"});--i:${i};--r:${i%2?3:-3}deg"><span class="n">${r[1]}</span><span>${r[2]}</span></div>`).join("");
+$("prog").innerHTML=SC.map(()=>"<i></i>").join("");
+
+/* ---------- blaing: scroll eller kort ---------- */
+const steps=[...document.querySelectorAll(".step")],box=$("steps");
+function active(){const w=box.clientWidth,x=box.scrollLeft;steps.forEach((s,i)=>{const d=(i*w-x)/w,c=s.firstElementChild;c.style.setProperty("--rot",reduce?"0deg":(d*7).toFixed(2)+"deg");c.style.setProperty("--dy",reduce?"0px":(Math.abs(d)*26).toFixed(1)+"px")});go(Math.round(x/w))}
+const jump=i=>{i=Math.max(0,Math.min(SC.length-1,i));box.scrollTo({left:i*box.clientWidth,behavior:reduce?"auto":"smooth"})};
+$("prev").onclick=()=>jump(cur-1);$("next").onclick=()=>jump(cur+1);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown"){jump(cur+1);e.preventDefault()}if(e.key==="ArrowLeft"||e.key==="ArrowUp"){jump(cur-1);e.preventDefault()}});
+box.addEventListener("scroll",active,{passive:true});
+addEventListener("resize",()=>{const k=cur;layout();box.scrollLeft=k*box.clientWidth;active();if(reduce)requestAnimationFrame(frame)});
+layout();dots.forEach(d=>{const p=L.scatter.pos[d.i];d.x=p.x;d.y=p.y+ (reduce?0:H*.4)});
+active();go(cur);requestAnimationFrame(frame);
+if(reduce){const o=go;go=function(i){o(i);requestAnimationFrame(frame)}}
+</script>
+</body>
+</html>
