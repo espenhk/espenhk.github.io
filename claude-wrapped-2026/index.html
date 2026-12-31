@@ -216,9 +216,17 @@ function layout(){
   L.scatter={pos:dots.map(d=>({x:Z.x+14+((d.i*9301+49297)%233280)/233280*(zw-28),y:Z.y+8+((d.i*7919+1013)%104729)/104729*(Z.h-16)})),r:Math.max(2.4,zw/150)};
   const F={C:".###.#...##....#....#....#...#.###.",L:"#....#....#....#....#....#....#####",A:".###.#...##...#######...##...##...#",U:"#...##...##...##...##...##...#.###.",D:"####.#...##...##...##...##...#####.",E:"######....#....####.#....#....#####","2":".###.#...#....#...#...#...#...#####","0":".###.#...##..###.#.###..##...#.###.","6":".###.#....#....####.#...##...#.###."};
   const pts=(txt,pitch,y0)=>{const cols=txt.length*6-1,x0=Z.x+(zw-cols*pitch)/2,o=[];[...txt].forEach((ch,ci)=>{for(let r=0;r<7;r++)for(let c=0;c<5;c++)if(F[ch][r*5+c]==="#")o.push({x:x0+(ci*6+c+.5)*pitch,y:y0+(r+.5)*pitch})});return o};
-  const p1=Math.min((zw-36)/35,(Z.h-30)/15.5),p2=p1*1.05,top=Z.y+(Z.h-(7*p1+1.5*p1+7*p2))/2,A=pts("CLAUDE",p1,top),B=pts("2026",p2,top+8.5*p1),off=[[0,0],[.27,.27],[-.27,.27],[.27,-.27]];let i0=0,i1=0;
-  L.final={pos:[],r:Math.max(1.7,p1*.2)};
-  dots.forEach(d=>{const P=d.a?B:A,n=d.a?i1++:i0++,q=P[n%P.length],o=off[Math.floor(n/P.length)%4],pt=d.a?p2:p1;L.final.pos[d.i]={x:q.x+o[0]*pt,y:q.y+o[1]*pt}});
+  // bart av de private prikkene (styrbart med snurr, som avataren på espen.hk), 2026 av jobbprikkene
+  const n0=dots.filter(d=>!d.a).length,U=Math.min((zw-44)/2.02,(Z.h-40)/1.25),line=[];
+  for(let i=0;i<=40;i++){const t=i/40;line.push([.04+.76*t,-.13*Math.sin(Math.PI*t*.85)+.10*t*t,.155*(1-.72*t)+.012])}
+  for(let i=1;i<=34;i++){const t=i/34,a=(-66+222*t)*Math.PI/180;line.push([.72+.197*Math.cos(a),.22+.197*Math.sin(a),.055*(1-t)+.02])}
+  const inside=(x,y)=>{x=Math.abs(x);for(const q of line){const dx=x-q[0],dy=y-q[1];if(dx*dx+dy*dy<q[2]*q[2])return true}return x<.06&&Math.abs(y+.02)<.13};
+  const fill=p=>{const o=[];let row=0;for(let y=.46;y>=-.3;y-=p*.87,row++)for(let x=-1.0+(row%2?p/2:0);x<=1.0;x+=p)if(inside(x,y))o.push([x,y]);return o};
+  let pit=.09,M=fill(pit);while(M.length<n0&&pit>.02){pit*=.97;M=fill(pit)}pit/=.97;M=fill(pit);
+  const p2=Math.min((zw-36)/26,U*.085),mh=.78*U,total=mh+p2*1.6+7*p2,top=Z.y+(Z.h-total)/2,mcx=Z.x+zw/2,mcy=top+.46*U,B=pts("2026",p2,top+mh+p2*1.6),off=[[0,0],[.27,.27],[-.27,.27],[.27,-.27]];let i0=0,i1=0;
+  L.final={pos:[],r:2,rs:[]};
+  dots.forEach(d=>{if(d.a){const n=i1++,q=B[n%B.length],o=off[Math.floor(n/B.length)%4];L.final.pos[d.i]={x:q.x+o[0]*p2,y:q.y+o[1]*p2};L.final.rs[d.i]=Math.max(1.7,p2*.2)}
+    else{const q=M[(i0++)%M.length];L.final.pos[d.i]={x:mcx+q[0]*U,y:mcy-q[1]*U};L.final.rs[d.i]=Math.max(1.6,pit*U*.4)}});
 }
 function go(i){i=Math.max(0,Math.min(SC.length-1,i));if(i===cur&&go.done)return;go.done=1;cur=i;tChange=performance.now();
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id===SC[i].panel));
@@ -253,7 +261,7 @@ function frame(now){
   // prikker
   const tt=now/1000;
   for(const d of dots){let p=l.pos[d.i];
-    const big=s.big&&s.big(d),tr=l.r*(big?1.55:1),ta=s.al(d),k=reduce?1:d.sp;
+    const big=s.big&&s.big(d),tr=(l.rs?l.rs[d.i]:l.r)*(big?1.55:1),ta=s.al(d),k=reduce?1:d.sp;
     d.x+=(p.x-d.x)*k;d.y+=(p.y-d.y)*k;d.al+=(ta-d.al)*(reduce?1:.09);d.r+=(tr-d.r)*(reduce?1:.1);
     const loose=s.lay==="scatter"?1:s.lay==="final"?.06:.18,bx=reduce?0:Math.cos(tt*.7+d.ph)*6*loose,by=reduce?0:Math.sin(tt*.9+d.ph*1.3)*7*loose+(big?Math.sin(tt*5+d.ph)*1.5:0);
     cx.globalAlpha=d.al;cx.fillStyle=col[d.a];cx.beginPath();cx.arc(d.x+bx,d.y+by,d.r,0,6.3);cx.fill()}
